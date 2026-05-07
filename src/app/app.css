@@ -1,0 +1,190 @@
+/* --- FONDO GLOBAL DE LA APLICACIÓN --- */
+:host {
+  display: block;
+  min-height: 100vh;
+  /* Degradado sutil: de un blanco puro a un azul grisáceo muy pálido */
+  background: linear-gradient(180deg, #ffffff 0%, #f1f4f9 100%);
+  background-attachment: fixed;
+}
+
+/* Contenedor Principal */
+.weather-container {
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 3rem 20px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  color: #333;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 2.5rem;
+}
+
+header h1 {
+  font-size: 2.2rem;
+  color: #2c3e50;
+  margin-bottom: 20px;
+}
+
+/* Buscador */
+.search-box {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  margin-bottom: 1rem;
+}
+
+.search-box input {
+  padding: 14px 25px;
+  width: 65%;
+  background: white;
+  border: 1px solid #dcdfe6;
+  border-radius: 30px;
+  font-size: 16px;
+  outline: none;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+  transition: all 0.3s ease;
+}
+
+.search-box input:focus {
+  border-color: #007bff;
+  box-shadow: 0 4px 12px rgba(0,123,255,0.1);
+}
+
+.search-box button {
+  padding: 12px 30px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  font-size: 16px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.search-box button:hover {
+  background-color: #0056b3;
+  transform: translateY(-1px);
+}
+
+/* Caché */
+.cache-tags {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  font-size: 14px;
+}
+
+.tag {
+  background: white;
+  border: 1px solid #e4e7ed;
+  color: #606266;
+  padding: 6px 18px;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.tag:hover {
+  background: #f5f7fa;
+  border-color: #007bff;
+  color: #007bff;
+}
+
+/* Tarjeta Principal */
+.current-weather {
+  background: linear-gradient(135deg, #74ebd5 0%, #9face6 100%);
+  border-radius: 24px;
+  padding: 40px;
+  color: white;
+  box-shadow: 0 15px 35px rgba(116, 235, 213, 0.2);
+  margin-bottom: 3rem;
+}
+
+.weather-header h2 { font-size: 32px; font-weight: 700; margin: 0; }
+.description { font-size: 20px; opacity: 0.9; margin-top: 5px; }
+
+.weather-body {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 25px;
+}
+
+.weather-body img {
+  width: 150px;
+  filter: drop-shadow(0 0 15px rgba(255, 255, 255, 0.6));
+  background: radial-gradient(circle, rgba(255,255,255,0.2) 20%, transparent 70%);
+  border-radius: 50%;
+}
+
+.main-temp { font-size: 72px; font-weight: 700; }
+
+/* Grid de Pronóstico */
+.forecast h3 {
+  text-align: left;
+  color: #2c3e50;
+  margin-left: 10px;
+  margin-bottom: 20px;
+}
+
+.forecast-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 18px;
+}
+
+.forecast-card {
+  background-image: linear-gradient(to bottom right, #fcefa9, #ffc9a8);
+  border: none;
+  border-radius: 20px;
+  padding: 20px;
+  text-align: center;
+  box-shadow: 0 8px 15px rgba(255, 201, 168, 0.2);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.forecast-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 20px rgba(255, 201, 168, 0.35);
+}
+
+.forecast-card img {
+  width: 60px;
+  filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.8));
+  background: radial-gradient(circle, rgba(255,255,255,0.3) 20%, transparent 70%);
+  border-radius: 50%;
+  margin: 10px 0;
+}
+
+.forecast-card .date { font-weight: 600; color: #5a626b; font-size: 13px; }
+.forecast-card .temp { font-size: 22px; font-weight: 800; color: #2c3e50; }
+
+/* Spinner y Errores */
+.loading-state { text-align: center; padding: 2rem; }
+.spinner {
+  border: 4px solid rgba(0, 0, 0, 0.05);
+  border-left-color: #007bff;
+  width: 45px;
+  height: 45px;
+  margin: 0 auto 15px auto;
+}
+.error-message {
+  background-color: #fff1f1;
+  color: #d63031;
+  padding: 15px;
+  border-radius: 12px;
+  border: 1px solid #ffdadb;
+  text-align: center;
+  font-weight: 600;
+  margin-bottom: 20px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
